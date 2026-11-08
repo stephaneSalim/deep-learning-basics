@@ -143,3 +143,19 @@ One entry per session. Keep each entry short.
   5. Why measure accuracy on test data rather than training data?
 - Question for next session (chapter 04, revision 1):
   - Explain in your own words: why must accuracy be measured on test data, and what would go wrong if we measured it on training data only?
+
+### 2026-10-30 to 2026-11-09, chapter 4, session 1 (revision 1: theory, 4.1 to 4.2.1) — imported from a claude.ai chat
+
+- Source: pasted by the learner from a claude.ai project chat (the share link could not be read). Not checked line by line by Claude Code.
+- Understood (as reported by that chat):
+  - 4.1: three ways to find the rule: hand-written algorithm; hand-designed features + SVM/KNN; end-to-end neural network (no imposed features).
+  - 4.1.2: 60,000 training / 10,000 test images; the test set must stay unseen during training, otherwise the score is too optimistic (overfitting named). The chat says this was explained in the learner's own words; the paste does not show that exchange.
+  - 4.2: a loss function (손실 함수) measures how bad the output is; training lowers it.
+  - 4.2.1: SSE (오차제곱합, eq. 4.1), checked by hand: 0.0975 (answer 2 with 0.6) and 0.5975 (answer 7 with 0.6).
+- Correction: in the chat's first example (E = 0.1025) the formula is ½ × Σ(y − t)², which is SSE, not MSE. MSE divides by N, not by 2. Same idea, different name.
+- Not answered yet: the vocabulary question on generalization (범용 능력). Check the exact term on the book page before adding it to glossary.md.
+- Blocked on: chapter 3 open points (ReLU(ReLU(−3)), own-words explanation of non-linearity, 5-question self-test, A = XW + B not run in PyCharm).
+- Note: that chat said chapters/chapter-03/notes.md does not exist; it exists in this repo. The two workspaces are out of sync.
+- Next: 4.2.2 cross entropy error (eq. 4.2), then 4.2.3 mini-batch (eq. 4.3), 4.2.4, 4.2.5 (why not accuracy).
+- Question for next session:
+  - Why is accuracy a bad loss for training when a small weight change leaves it unchanged?
