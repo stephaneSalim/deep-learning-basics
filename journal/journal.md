@@ -8,3 +8,138 @@ One entry per session. Keep each entry short.
 - Understood:
 - Blocked on:
 - Question for next session:
+
+
+### 2026-10-13, chapter 1, session 1
+- Understood:
+  - `if`, `for`, `def`; the difference between `print` (shows a value) and `return` (gives a value back to the caller).
+  - Indentation defines the blocks. I got an IndentationError once.
+  - `import numpy as np`; `np.array` is not the same as a Python list (operations apply element by element).
+- Blocked on:
+  - why my function printed `None`.
+- Question for next session:
+  - when should I use `return` instead of `print`?
+
+### 2026-10-13, chapter 2, session 1 (revision 1: theory)
+
+- Understood:
+  - A perceptron takes inputs, multiplies each by a weight, adds them up, and outputs 0 or 1 by comparing the sum with a threshold.
+  - With w1 = 0.5, w2 = 0.5 and threshold theta = 0.7, the output is 0 0 0 1 for (0,1), (1,0), (0,1), (1,1). That is AND: one input at 1 gives a sum of 0.5, which is not enough, and both inputs at 1 give 1.0, which is enough.
+  - With the same weights and theta = 0.4, the output is 0 1 1 1. That is OR. Only the threshold changed, and the gate changed with it.
+  - The tests in the code are `tmp <= theta` and `tmp > theta`, which is equivalent to a bias b = -theta (to be verified).
+- Blocked on:
+  - NAND: weights and threshold not found yet.
+  - XOR and the limits of a single perceptron: not started.
+  - The bias question: is b = -0.7 exactly equivalent to my theta = 0.7? Not checked yet.
+- Question for next session:
+  - Why can a single threshold change turn AND into OR, and what does that tell us about the role of the weights?
+
+
+### 2026-10-14, chapter 2, session 2 (revision 1: theory, 2.3.2 to 2.5)
+
+- Understood:
+  - The threshold can be rewritten as a bias: b = -theta. The rule becomes "sum + b > 0 gives 1".
+  - Weights set the influence and sign of each input. A weight of 0 makes an input have no effect on the output.
+  - `np.sum(w*x) + b` is the weighted sum plus bias: `w*x` multiplies element by element, `np.sum` adds them, `+ b` adds the bias. For x = [1, 1], w = [0.5, 0.5], b = -0.7, the result is 0.3, so the output is 1.
+  - XOR is 1 when the inputs differ. One straight line cannot separate its outputs.
+  - Two hidden gates can make XOR: s1 = NAND(x1, x2), s2 = OR(x1, x2), then AND(s1, s2). Intermediate outputs make the problem separable.
+  - A non-linear transformation between layers is needed; with a linear function, stacking layers gives no benefit.
+- Blocked on:
+  - The shape of the XOR zone with two straight lines (2.4.2): not answered yet.
+  - Verifying one row of the XOR table by hand (x1 = 1, x2 = 1): not done yet.
+  - Why f(x) = 2x would make the hidden layer useless: answered in chapter 03 session 1 (see below).
+  - Code: the line `w = np.array(0.5, 0.5)` must use square brackets; the notebook cell still shows an old output and must be re-run.
+- Question for next session:
+  - In your own words: why does the hidden layer make XOR possible, when one perceptron could not do it?
+
+
+### 2026-10-14, chapter 3, session 1 (revision 1: theory, 3.1.3 to 3.2.7)
+
+- Understood:
+  - Stacking linear layers gives one multiplication: two layers of 2x on x = 3 give 12 = 3 x 4. The hidden layer adds nothing.
+  - Step versus sigmoid: the step function gives no direction for correction (its output does not move for small weight changes); a smooth function gives a slope, so we know which way to correct. Stated in own words: increase the sum to move the output toward 1.
+  - ReLU: 2x of -2 gives -4, ReLU(-2) gives 0. Different results, so ReLU is not a multiplication.
+  - `np.array([...])` contains only the listed numbers; `np.arange(start, stop, step)` builds a series and excludes stop. Fixed the sigmoid plot by switching to `np.arange`.
+  - Raised the risk himself: a ReLU neuron stuck with negative inputs stops learning (dead neuron). Confirmed after explanation.
+- Explained by Claude, not yet answered by the learner:
+  - Step function at x = 0 gives 0 because the test is `x > 0` (strict).
+  - Sigmoid at x = 0 gives 0.5.
+  - Gradient vanishing with sigmoid (slope at most 0.25) and why ReLU keeps slope 1 for positive inputs.
+  - 3.2.6: three stacked c*x layers equal a*x with a = c^3.
+- Blocked on:
+  - ReLU(ReLU(-3)): not answered; the learner set it aside.
+  - Explaining in own words why a non-linear function lets layers create new decision rules.
+  - Self-test (5 questions) for chapter 03 not yet done.
+- Question for next session:
+  - Explain in your own words, without the formula: why does ReLU(ReLU(-3)) differ from a single 2x layer, and what does a non-linear function add between two layers?
+
+
+### 2026-10-16 to 2026-10-22, chapter 3, session 2 (revision 1: theory, 3.3 to 3.4.2)
+
+
+- Understood:
+  - I learned how to multiply two matrices by hand and in the notebook using `np.dot()`.
+  - I also learned the shape compatibility rule: the inner dimensions must match for the multiplication to be possible. The result has the outer dimensions: (2 × 3) × (3 × 2) → (2 × 2).
+
+- Explained by Claude, not yet answered by the learner:
+  - Matrix product: one operation computes all the neuron sums of a layer. Example: x = [1, 2] and W with 3 columns give [5, 11, 17]. Shape rule: (1 x 2) times (2 x 3) gives (1 x 3).
+  - Notation on book page 3-16 (3.4.2): `w12(1)` is the arrow from input x2 to neuron 1 of the next layer. Layer output is A = XW + B, the matrix sum plus bias. Example with B = [1, 1, 1] gives [6, 12, 18].
+- Blocked on:
+  - The learner has not yet said in his own words what each letter of A = XW + B means.
+  - The NumPy version of the matrix product has not been run yet in PyCharm.
+- Environment (PyCharm, Windows): Python 3.14 virtual environment; project at `C:\Users\admin\deep-learning-basics`; code in `chapters/chapter-03/code/`. If `ModuleNotFoundError: No module named 'numpy'` appears, check first that the interpreter is the virtual environment's. Run with right-click on the file, or Shift + F10.
+- Question for next session:
+  - If an input has 4 values and the layer has 3 neurons, what is the shape of W, and why?
+
+### 2026-10-27, chapter 3, session 3 (revision 1: theory, 3.3.3 to 3.4) : milestone
+
+- Milestone: 3-layer network forward pass (3.4) written by hand, then coded in the notebook.
+- Understood:
+  - Each input feeds every neuron of the next layer; a matrix product computes a whole layer at once.
+  - Forward pass: a = dot(input, W) + b; z = sigmoid(a) for hidden layers; identity function for the output.
+  - Shapes through the network: x (2,) -> a1 (3,) -> a2 (2,) -> y (2,). Each step: inputs must match the rows of W.
+  - init_network stores all weights and biases in one dictionary; forward reads them by key and returns y.
+- Done in the notebook: the code is written; shapes were checked by reading it. The printed output of print(y) is not yet checked.
+- Blocked on:
+  - Predicting the shape of print(y) before running it (answer: (2,), two numbers).
+  - Weights are not learned yet; the values of y have no meaning until chapter 4.
+- Question for next session:
+  - Why does the same forward function still work if x has shape (100, 2), and what changes in the output shape?
+
+### 2026-10-27, chapter 3, session 4 (revision 1: theory, 3.5.1 to 3.5.4)
+
+- Explained by Claude, not yet answered by the learner:
+  - Output layer: identity function for regression (y = a); softmax for classification (probabilities that sum to 1). Example: a = [0.3, 2.9, 4.0] gives about [0.018, 0.245, 0.737].
+  - Softmax overflow (3.5.2): exp of large numbers gives inf, then nan. Fix: subtract max(a) before exp; the result does not change.
+  - Softmax properties (3.5.3): outputs in (0, 1), sum 1, order kept. For prediction, argmax is enough; softmax matters for training.
+  - Number of output neurons (3.5.4): one per class in classification (10 for MNIST digits); one per value to predict in regression.
+- Blocked on:
+  - The learner has not yet explained in his own words why softmax is needed for training and not for prediction.
+  - Overflow fix not yet coded.
+- Question for next session:
+  - For a 3-class problem, how many output neurons do you need, and what does argmax return for the scores [0.1, 2.0, 0.5]?
+
+### 2026-10-28, chapter 3, session 5 (revision 1: 3.6.1 to 3.6.3, chapter closed)
+
+- Understood:
+  - MNIST: 60,000 training and 10,000 test images, 28 x 28 grayscale, labels 0 to 9. `flatten=False` gives x_train (60000, 1, 28, 28); `flatten=True` gives (60000, 784). t_train has shape (60000,).
+  - `normalize=True` divides the pixels by 255, so values go from 0 to 1.
+  - Index i of x and index i of t form one pair: an image and its label.
+  - Inference (3.6.2): the trained weights are loaded from sample_weight.pkl. The prediction is argmax of the output; softmax is not needed for argmax.
+  - Batch processing (3.6.3): slicing x[i:i+100] gives one batch; argmax with axis=1 gives one prediction per row. Same accuracy as the loop, and faster (2.27 s versus 1.13 s on the 60,000 training images).
+  - Training versus test: accuracy on training data (0.9358) can overestimate generalization. On the test set the accuracy is 0.9352, which matches the book.
+- Done in the notebook (the learner's own code):
+  - Imports from `dataset` and `common` work once sys.path reaches the project root (three levels above `chapters\chapter-03\code`). Files copied to the project: `dataset/`, `common/`, and `sample_weight.pkl` in the code folder.
+  - Errors met and fixed: `load_minst` typo; pickle file opened in text mode (must be binary); `get_data()` returned training data at first, corrected to test data.
+- Not yet done or not yet reported:
+  - The printed output of print(y) from session 3 has not been reported.
+  - The learner has not yet explained in his own words why the train/test difference matters.
+  - The first result (0.9039) was not reproduced with the current code; the current code gives 0.9352 on test.
+- Chapter 03 closed. Five-question self-test (proposed for the start of chapter 04):
+  1. Why must a non-linear activation sit between layers?
+  2. For x (1 x 2) times W (2 x 3), what is the shape of the result and why?
+  3. Why does argmax give the prediction without softmax?
+  4. What changes in the forward function when x has shape (100, 784)?
+  5. Why measure accuracy on test data rather than training data?
+- Question for next session (chapter 04, revision 1):
+  - Explain in your own words: why must accuracy be measured on test data, and what would go wrong if we measured it on training data only?

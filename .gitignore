@@ -1,0 +1,7 @@
+.venv/
+.idea/
+Ref/
+dataset/mnist.pkl
+__pycache__/
+.ipynb_checkpoints/
+.mcp.json
