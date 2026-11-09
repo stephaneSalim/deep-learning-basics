@@ -159,3 +159,27 @@ One entry per session. Keep each entry short.
 - Next: 4.2.2 cross entropy error (eq. 4.2), then 4.2.3 mini-batch (eq. 4.3), 4.2.4, 4.2.5 (why not accuracy).
 - Question for next session:
   - Why is accuracy a bad loss for training when a small weight change leaves it unchanged?
+
+### 2026-11-09, chapter 4, session 2 (revision 1: theory 4.2.2 to 4.3, with code checks)
+
+- Understood (key points the learner ended up retaining):
+  - Why accuracy is a bad loss: accuracy = correct / total is a staircase. A small weight change rarely flips an argmax, so it stays at 93 % almost everywhere: slope 0, and w <- w - eta * dL/dw leaves w unchanged. The loss varies continuously with the weights, so its slope is not 0 and it shows which way to move.
+  - Confidence versus decision (learner's own words, correct): confidence = y of the correct class (e.g. 0.6); decision = the argmax. Accuracy sees only the decision; the loss sees the confidence (0.6 -> 0.61 lowers E from 0.511 to 0.494).
+  - Cross entropy (eq. 4.2): E = -Σk tk log yk. With one-hot t, every term with tk = 0 vanishes: E = -log(y of the correct class). Reference values: y=1.0 -> 0; 0.9 -> 0.105; 0.6 -> 0.511; 0.1 -> 2.303; 0.01 -> 4.605. Lower E is better (E is an error, not a score).
+  - Curve: the book plots log y (rises from -inf to 0 and never goes above 0 for y in (0, 1]). The loss is its sign flip, -log y, which falls from +inf to 0. Slope of -log y is -1/y: -1 at y=1, -10 at y=0.1, -100 at y=0.01. A confident wrong network gets a very steep slope, hence a strong correction signal. The minus sign makes E >= 0 with 0 for a perfect network.
+  - The learner's code, checked: SSE gave 0.0975 (right case) and 0.5975 (wrong case); CEE gave 0.511 and 2.3026 on the same cases. CEE separates good and bad more strongly (ratio about 4.5 versus about 6 for SSE, but with larger values). The indentation bug (lines after return never run) was fixed by the learner; he also added the import and printed the result.
+  - Mini-batch (4.2.3): E = -(1/N) Σn Σk tnk log ynk is the mean over N images. Dividing by N makes batches of different sizes comparable. A random draw avoids a biased batch (the first 100 images may miss classes, and the same batch each step gives the same signal) and approximates the loss over the 60,000 images.
+  - 4.2.4: with labels given as numbers (t = [2, 7]) instead of one-hot, take y[n, t[n]] for each n. Row indices: np.arange(N), with N = y.shape[0]. Column indices: t itself. Expected on the 2-image example: (0.511 + 2.303) / 2 about 1.407. The learner first answered np.array (wrong: np.arange); the column index was explained by Claude.
+  - 4.2.5: the step function (0 or 1) and accuracy are flat, so slope 0 and no signal; the sigmoid h(x) = 1 / (1 + exp(-x)) is smooth with a nonzero slope (h(0.5) about 0.6225, h(0.6) about 0.6457). Corrected confusions: the sigmoid does not "rank outputs among predefined answers" (that is softmax); the learning rate eta is chosen, not computed. The gradient gives the direction and relative size of each correction; eta sets how far we move: w <- w - eta * slope.
+  - Numerical derivative (4.3): the centred difference (f(x+h) - f(x-h)) / (2h) is more precise than the simple one (f(x+h) - f(x)) / h. Reason: the simple one measures the slope at the midpoint x + h/2; the centred one at exactly x. Example: f = x² at x=3, h=0.1: 6.1 versus 6.0 (true value 6).
+  - Experiment with f(x) = 0.01x² + 0.1x (true slopes 0.2 at x=5, 0.3 at x=10): h=1e-4 gives about 0.2 and 0.3; h=1e-10 gives 0.2000000165 and 0.3000000248; h=1e-15 gives 0.1665 and 0.6661 (wrong, noise); h=1e-50 gives 0.0 (x+h rounds to x). Lesson: h must be neither too large nor too small; the book uses 1e-4. The learner first said "beyond 1e-15 we get 0"; corrected: 1e-15 gives wrong values, only 1e-50 gives 0. A float keeps about 16 digits; the larger f(x) is (f(10)=2.0 versus f(5)=0.75), the coarser the grain, so the rounding error is larger at x=10 (explained by Claude).
+- Blocked on:
+  - cross_entropy_error for t given as numbers: not written; the column index (t) was not found by the learner.
+  - np.log(0): not tested; what happens if y = 0.0 on the correct class (log 0 = -inf).
+  - Own-words answers still missing: the minus sign in eq. 4.2; gradient versus learning rate in one sentence.
+  - Chapter 3 open points still unanswered (ReLU(ReLU(-3)), non-linearity in own words, 5-question self-test, A = XW + B).
+  - Terms to check on the book page before adding to glossary.md: the Korean term for the step function and for numerical differentiation (not recorded; do not invent).
+  - Stanford CS229 and MIT 6.S191 links (via Class Central) were suggested but not opened by anyone: unverified references.
+  - Untitled.ipynb at the project root: not committed, purpose not known.
+- Question for next session:
+  - Write cross_entropy_error(y, t) for t given as numbers (no one-hot), test it on the 2-image example (expected about 1.407), and say what np.log(0) prints and how you would avoid it. Then continue with 4.3 (partial derivatives).

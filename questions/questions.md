@@ -15,3 +15,11 @@
 | 2026-10-28 | 3 | Typo `load_minst` | resolved |
 | 2026-10-28 | 3 | Pickle file opened in text mode (must be binary) | resolved |
 | 2026-10-28 | 3 | `get_data()` returned training data instead of test data | resolved |
+| 2026-11-09 | 4 | `cross_entropy_error(y, t)` with t as numbers: to write and test (expected about 1.407 on 2 images); column index is t | open |
+| 2026-11-09 | 4 | `np.log(0)` not tested; what happens if y = 0.0 on the correct class | open |
+| 2026-11-09 | 4 | In own words: the minus sign in eq. 4.2 (why E must be >= 0) | open |
+| 2026-11-09 | 4 | In own words: gradient (direction and size) versus learning rate (chosen, not computed) | open |
+| 2026-11-09 | 4 | Mixed up np.array and np.arange for the list [0, 1, ..., N-1] | open |
+| 2026-11-09 | 4 | Why the numerical derivative error is larger at x=10 than at x=5 for h=1e-15 (explained by Claude: float grain) | open |
+| 2026-11-09 | 4 | Code bug: lines after `return` never run (indentation) | resolved |
+| 2026-11-09 | 4 | h=1e-50 gives 0.0 in numerical_diff (x+h rounds to x); use h=1e-4 | resolved |
