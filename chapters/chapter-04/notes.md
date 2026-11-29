@@ -1,7 +1,63 @@
-# Chapter 04
+# Chapter 04 — Neural network training (**신경망 학습**)
+
+Status: revision 1 (theory), done up to 4.4 (gradient). Next: 4.4.1 gradient descent.
 
 ## Key concepts
 
+### 4.1 Learning from data
+- Three ways to find the rule: hand-written algorithm; hand-designed features + SVM/KNN; end-to-end neural network (no imposed features).
+- 60,000 training / 10,000 test images. The test set must stay unseen during training, otherwise the score is too optimistic (overfitting).
+
+### 4.2 Loss function (**손실 함수**)
+- A loss measures how bad the output is; training lowers it. Lower is better (it is an error, not a score).
+- SSE (eq. 4.1), checked by hand: 0.0975 (answer 2 with y = 0.6) and 0.5975 (answer 7 with y = 0.6). The ½ × Σ(y − t)² formula is SSE, not MSE (MSE divides by N).
+- **교차 엔트로피 오차** (cross-entropy error, eq. 4.2): with one-hot t, only the correct class remains: E = −log(y of the correct class).
+  - Reference values: y = 1.0 → 0; 0.9 → 0.105; 0.6 → 0.511; 0.1 → 2.303; 0.01 → 4.605.
+  - The book plots log y (from −∞ up to 0). The loss is its sign flip −log y (from +∞ down to 0). The minus sign makes E ≥ 0, with 0 for a perfect network.
+  - Slope of −log y is −1/y: −1 at y = 1, −10 at y = 0.1, −100 at y = 0.01. A confident wrong network gets a steep slope, so a strong correction.
+- My code: SSE 0.0975 / 0.5975; CEE 0.511 / 2.3026 on the same cases. CEE separates good and bad cases more strongly.
+- **미니배치 학습** (mini-batch learning, 4.2.3): the loss is the mean over N images. Dividing by N makes batches of different sizes comparable. A random draw avoids a biased batch and approximates the loss over all 60,000 images.
+- 4.2.4: labels given as numbers (t = [2, 7]) instead of one-hot. Expected result on the 2-image example: (0.511 + 2.303) / 2 ≈ 1.407. (Function still to write, see below.)
+
+### 4.2.5 Why not accuracy as the loss
+- Accuracy = correct / total is a staircase: a small weight change rarely flips an argmax, so the slope is 0 almost everywhere, and w ← w − η × dL/dw leaves w unchanged.
+- Confidence versus decision: confidence = y of the correct class (e.g. 0.6); decision = the argmax. Accuracy sees only the decision; the loss sees the confidence (0.6 → 0.61 lowers E from 0.511 to 0.494).
+- Same reason for step versus sigmoid: the step is flat (slope 0); the sigmoid is smooth (h(0.5) ≈ 0.6225, h(0.6) ≈ 0.6457).
+- The gradient gives the direction and relative size of each correction; the **학습률** (learning rate) η sets how far we move. η is chosen, not computed.
+
+### 4.3 Numerical derivative (**수치 미분**)
+- Centred difference is more precise than the simple one: the simple one measures the slope at x + h/2, the centred one at exactly x. Example: f = x² at x = 3, h = 0.1: 6.1 (simple) versus 6.0 (centred), true value 6.
+- Experiment with f(x) = 0.01x² + 0.1x (true slopes 0.2 at x = 5, 0.3 at x = 10):
+  - h = 1e-4 → about 0.2 and 0.3 (good; the book's choice);
+  - h = 1e-10 → 0.2000000165 and 0.3000000248;
+  - h = 1e-15 → 0.1665 and 0.6661 (wrong: rounding noise);
+  - h = 1e-50 → 0.0 (x + h rounds to x).
+- Lesson: h neither too large nor too small. A float keeps about 16 digits; the larger f(x), the coarser the grain, so the error is larger at x = 10.
+
+### 4.3.3 Partial derivative (**편미분**, to check on the page)
+- Slope along one input, the others frozen. f = x0² + x1² at (3, 4): ∂f/∂x0 ≈ 6.00000000000378, ∂f/∂x1 ≈ 7.999999999999119 (true 6 and 8).
+- ∂f/∂x0 = (change in f) / (change in x0): the same ratio as the code. ∂ means the other inputs stay frozen.
+- Not used to train real networks (2 forward passes per weight: about 79,520 for 39,760 parameters). Backprop (chapter 5) is used instead; the numerical gradient checks it (gradient check).
+
+### 4.4 Gradient (**기울기**)
+- Vector of all partial derivatives: ∇f = (∂f/∂x0, ∂f/∂x1).
+- My numerical_gradient on f = x0² + x1²: (3,4) → [6, 8]; (0,2) → [0, 4]; (3,0) → [6, 0].
+- The gradient points where f rises fastest; −∇f where it falls fastest.
+- function_2 takes one array x and reads x[0], x[1], because numerical_gradient calls f(x) with the whole array.
+
 ## Formulas
+- Gradient: ∇f = (∂f/∂x0, ∂f/∂x1)
+- SSE: E = ½ × Σₖ (yₖ − tₖ)²
+- Cross entropy: E = −Σₖ tₖ × log yₖ
+- Mini-batch cross entropy: E = −(1/N) × Σₙ Σₖ tₙₖ × log yₙₖ
+- Update rule: w ← w − η × ∂L/∂w
+- Simple difference: (f(x + h) − f(x)) / h
+- Centred difference: (f(x + h) − f(x − h)) / (2h)
 
 ## Code pointers
+- `chapters/chapter-04/code/` (empty for now; the SSE/CEE code lives in the notebook).
+- To do:
+  - write `cross_entropy_error(y, t)` for t given as numbers, test on the 2-image example (≈ 1.407);
+  - test `np.log(0)` and say how to avoid it.
+- To restate in own words: the minus sign in eq. 4.2; gradient versus learning rate in one sentence.
+- Korean terms to check on the book page (not in glossary.md yet): **범용 능력** (generalization), **오차제곱합** (SSE, eq. 4.1). Note: glossary.md lists **평균 제곱 오차** (MSE), but eq. 4.1 is SSE: check which term the book uses.

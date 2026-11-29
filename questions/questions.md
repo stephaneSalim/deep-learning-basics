@@ -23,3 +23,8 @@
 | 2026-11-09 | 4 | Why the numerical derivative error is larger at x=10 than at x=5 for h=1e-15 (explained by Claude: float grain) | open |
 | 2026-11-09 | 4 | Code bug: lines after `return` never run (indentation) | resolved |
 | 2026-11-09 | 4 | h=1e-50 gives 0.0 in numerical_diff (x+h rounds to x); use h=1e-4 | resolved |
+| 2026-11-29 | 4 | Recurring (2nd time): calls indented under a function after `return`, never run | open |
+| 2026-11-29 | 4 | Notebook shows only the last line of a cell; use print() for several results | open |
+| 2026-11-29 | 4 | Why numerical_diff gives 6.00000000000378 and not exactly 6.0 | open |
+| 2026-11-29 | 4 | Direction that lowers f at (3, 4): (+6, +8) or (−6, −8)? Gradient at (0, 0) and its meaning | open |
+| 2026-11-29 | 4 | If backprop and numerical gradient disagree, which to suspect first? | open |

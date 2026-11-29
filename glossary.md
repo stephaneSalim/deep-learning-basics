@@ -25,6 +25,7 @@ terme nouveau (voir `CLAUDE.md`, section Langue).
 | **교차 엔트로피 오차** | cross-entropy error | perte pour la classification | 4 |
 | **미니배치 학습** | mini-batch learning | apprendre sur de petits lots tirés au hasard | 4 |
 | **수치 미분** | numerical differentiation | dérivée approchée par un petit pas h | 4 |
+| **편미분** | partial derivative | pente selon une seule entrée, les autres figées (à vérifier page) | 4 |
 | **기울기** | gradient | vecteur des dérivées partielles | 4 |
 | **경사 하강법** | gradient descent | descendre dans le sens opposé au gradient | 4 |
 | **학습률** | learning rate | taille du pas de la descente | 4 |

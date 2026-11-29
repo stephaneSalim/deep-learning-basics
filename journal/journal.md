@@ -183,3 +183,25 @@ One entry per session. Keep each entry short.
   - Untitled.ipynb at the project root: not committed, purpose not known.
 - Question for next session:
   - Write cross_entropy_error(y, t) for t given as numbers (no one-hot), test it on the 2-image example (expected about 1.407), and say what np.log(0) prints and how you would avoid it. Then continue with 4.3 (partial derivatives).
+
+### 2026-11-29, chapter 4, session 3 (revision 1: theory 4.3.3 to 4.4)
+
+- Understood:
+  - Partial derivative (4.3.3): slope of a multi-input function along one input, the others frozen. Coded function_tmp1 (x1 fixed at 4) and function_tmp2 (x0 fixed at 3) for f = x0² + x1² at (3, 4): 6.00000000000378 and 7.999999999999119 (true values 6 and 8).
+  - Why numerical differentiation is not used for training: 2 forward passes per weight (about 79,520 for the 39,760-parameter 2-layer net per step). Real frameworks use backpropagation (chapter 5). The numerical gradient serves to check backprop (gradient check) and to understand what a gradient is.
+  - Notation ∂f/∂x0: a ratio (change in f) / (change in x0), exactly what the code computes; ∂ means the other inputs stay frozen.
+  - Gradient (4.4): vector of all partial derivatives. Wrote numerical_gradient(f, x) and function_2(x) (takes one array, uses x[0] and x[1]) himself: (3,4) -> [6, 8], (0,2) -> [0, 4], (3,0) -> [6, 0]. The gradient points where f rises fastest; -gradient where it falls fastest (explained by Claude).
+- Blocked on:
+  - Called function_tmp1 instead of function_tmp2: correct value (8) by coincidence. Fixed.
+  - numerical_diff not defined in the chapter 4 notebook (cells only see what ran in the same notebook). Fixed.
+  - Recurring: calls indented under the function after return, so never run. Same bug as session 2. Fixed.
+  - In a notebook only the last line of a cell displays; print() needed for several results.
+  - function_2 had to take one array, not two numbers: needed two hints.
+- Not answered yet:
+  - Why 6.00000000000378 and not exactly 6.0 (hint: float precision and h).
+  - Which direction lowers f at (3, 4): (+6, +8) or (-6, -8), and why? What is the gradient at (0, 0), and what does it mean for learning?
+  - If backprop and the numerical gradient disagree, which one to suspect first?
+  - Still open from session 2: cross_entropy_error with t as numbers, np.log(0).
+- Unverified: torch.autograd.gradcheck cited from memory, not checked in the docs. Korean terms 편미분 and 기울기 to check on the book page.
+- Question for next session:
+  - At (3, 4), which direction lowers f, and why? Then start 4.4.1 gradient descent.
