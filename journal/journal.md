@@ -205,3 +205,16 @@ One entry per session. Keep each entry short.
 - Unverified: torch.autograd.gradcheck cited from memory, not checked in the docs. Korean terms 편미분 and 기울기 to check on the book page.
 - Question for next session:
   - At (3, 4), which direction lowers f, and why? Then start 4.4.1 gradient descent.
+
+### 2026-11-29, chapter 4, session 4 (revision 1: theory 4.4 to 4.4.2)
+
+- Understood:
+  - Why step along −∇f (demonstration recorded in notes.md, 4.4): f = x0² + x1² at (3, 4), f = 25, ∇f = (6, 8). Step 0.1 × ∇f: along + → (3.6, 4.8), f = 36 (up); along − → (2.4, 3.2), f = 16 (down). The learner's test at (−3, −4): ∇f = (−6, −8), a step along it gives f = 36, so up again. The gradient always points uphill, whatever the signs. At (0, 0), ∇f = 0: flat, the minimum.
+  - Gradient descent (4.4.1), explained by Claude: x ← x − η∇f. From (3, 4) with η = 0.1: f = 25 → 16 → 10.24 → 6.55; each step multiplies x by 0.8, and the steps shrink on their own near the bottom. η = 10 diverges (x ← −19x); η = 1e-10 barely moves. η is a hyperparameter (chosen, not learned). Limits: local minima, plateaus and saddle points.
+  - Gradient for a network (4.4.2), explained by Claude: ∂L/∂W has the same shape as W. Example computed in the venv: x = [0.6, 0.9], t = [0, 0, 1], W 2×3 → L = 0.956; one update with η = 0.1 → L = 0.889. Negative gradient on the correct-class column, so those weights go up; positive on the wrong classes, so those go down. Larger input → larger gradient on its row.
+- Blocked on:
+  - The direction question at (3, 4): the learner first read his (−3, −4) test as "the same direction lowers f too", then asked for the answer. Claude explained; the learner says he understood but has not restated it in his own words.
+  - The learner asked to stop the guiding questions this session: 4.4.1 and 4.4.2 were explained by Claude, not found by the learner.
+- Unverified: Korean terms 경사 하강법 and 하이퍼파라미터 (check on the book page).
+- Question for next session:
+  - In one sentence, without notes: why do we subtract η × gradient rather than add it? Then revision 2: write gradient_descent and the simpleNet gradient yourself (reference Ref/ch04/gradient_method.py and gradient_simplenet.py), or go on to 4.5.

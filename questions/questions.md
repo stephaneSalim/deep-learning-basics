@@ -26,5 +26,7 @@
 | 2026-11-29 | 4 | Recurring (2nd time): calls indented under a function after `return`, never run | open |
 | 2026-11-29 | 4 | Notebook shows only the last line of a cell; use print() for several results | open |
 | 2026-11-29 | 4 | Why numerical_diff gives 6.00000000000378 and not exactly 6.0 | open |
-| 2026-11-29 | 4 | Direction that lowers f at (3, 4): (+6, +8) or (−6, −8)? Gradient at (0, 0) and its meaning | open |
+| 2026-11-29 | 4 | Direction that lowers f at (3, 4): (+6, +8) or (−6, −8)? Gradient at (0, 0) and its meaning | resolved (explained by Claude; own-words restatement pending) |
 | 2026-11-29 | 4 | If backprop and numerical gradient disagree, which to suspect first? | open |
+| 2026-11-29 | 4 | Read the gradient at another point as a step direction: computing ∇f at (−3, −4) is not the same as stepping from (3, 4) | open |
+| 2026-11-29 | 4 | In own words: role of η (too large diverges, too small stalls) and why ∂L/∂W has the same shape as W | open |

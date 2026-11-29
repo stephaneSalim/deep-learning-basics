@@ -44,6 +44,14 @@ Status: revision 1 (theory), done up to 4.4 (gradient). Next: 4.4.1 gradient des
 - My numerical_gradient on f = x0² + x1²: (3,4) → [6, 8]; (0,2) → [0, 4]; (3,0) → [6, 0].
 - The gradient points where f rises fastest; −∇f where it falls fastest.
 - function_2 takes one array x and reads x[0], x[1], because numerical_gradient calls f(x) with the whole array.
+- Demonstration (session 4): why we step along −∇f, not +∇f.
+  - f = x0² + x1² is a bowl; the bottom is (0, 0), f = 0. At (3, 4): f = 9 + 16 = 25. Gradient there: (6, 8).
+  - Small step: 0.1 × (6, 8) = (0.6, 0.8).
+  - Along +∇f: (3.6, 4.8) → 12.96 + 23.04 = 36 (f goes up).
+  - Along −∇f: (2.4, 3.2) → 5.76 + 10.24 = 16 (f goes down).
+  - Same at (−3, −4): ∇f = (−6, −8); a step along it gives (−3.6, −4.8), f = 36: up again, away from the origin. The rule does not depend on the sign of the coordinates.
+  - At (0, 0): ∇f = (0, 0), the slope is flat, no more movement. That is the minimum training looks for.
+  - In plain words: the gradient always points uphill; to go down, move the opposite way.
 
 ## Formulas
 - Gradient: ∇f = (∂f/∂x0, ∂f/∂x1)
