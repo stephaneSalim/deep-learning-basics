@@ -218,3 +218,21 @@ One entry per session. Keep each entry short.
 - Unverified: Korean terms 경사 하강법 and 하이퍼파라미터 (check on the book page).
 - Question for next session:
   - In one sentence, without notes: why do we subtract η × gradient rather than add it? Then revision 2: write gradient_descent and the simpleNet gradient yourself (reference Ref/ch04/gradient_method.py and gradient_simplenet.py), or go on to 4.5.
+
+### 2026-12-12 to 2026-12-13, chapter 4, session 5 (revision 1: theory 4.5)
+
+- Understood:
+  - Shapes of the two-layer net (answered correctly): W1 (784, 50), b1 (50,), W2 (50, 10), b2 (10,); 39,760 parameters.
+  - predict: x (100, 784) -> y (100, 10); sigmoid on the hidden layer, softmax on the output.
+  - Accuracy, built step by step: argmax with axis=1 on y and t, compare, then average. [1, 0, 2] vs [1, 2, 2] -> 2/3.
+  - Sign of the slope (hill example): positive slope, so w goes down: 0.5 - 0.1 x 1 = 0.4.
+  - One epoch = 60,000 / 100 = 600 iterations.
+  - Own words, correct: the test shows whether the network learned or only memorised; generalization is applying learned rules to what was never seen.
+- Blocked on:
+  - What y and t are had to be explained again (network answer versus true label).
+  - argmax(axis=1) needed a row-by-row explanation before it was solid.
+  - The last step of accuracy (sum and divide, np.mean) was explained by Claude.
+  - Computing a slope from two loss values and reading a negative sign were explained by Claude.
+  - The TwoLayerNet code is not written.
+- Question for next session:
+  - Exercise: write TwoLayerNet.__init__ (4.5.1) and print the four shapes for (784, 50, 10).

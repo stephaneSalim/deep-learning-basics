@@ -31,3 +31,5 @@ terme nouveau (voir `CLAUDE.md`, section Langue).
 | **학습률** | learning rate | taille du pas de la descente | 4 |
 | **하이퍼파라미터** | hyperparameter | paramètre fixé à la main, non appris | 4 |
 | **에폭** | epoch | un passage complet sur les données d'entraînement | 4 |
+| **확률적 경사 하강법** | stochastic gradient descent (SGD) | descente de gradient sur des mini-batchs tirés au hasard (à vérifier page) | 4 |
+| **오버피팅** | overfitting | bon sur les données d'entraînement, moins bon sur des données jamais vues (à vérifier page) | 4 |

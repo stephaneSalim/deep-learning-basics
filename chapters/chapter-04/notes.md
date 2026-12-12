@@ -1,6 +1,6 @@
 # Chapter 04 — Neural network training (**신경망 학습**)
 
-Status: revision 1 (theory), done up to 4.4 (gradient). Next: 4.4.1 gradient descent.
+Status: revision 1 (theory), done up to 4.5 (training algorithm). Next: revision 2 (code), starting with TwoLayerNet.__init__.
 
 ## Key concepts
 
@@ -52,6 +52,27 @@ Status: revision 1 (theory), done up to 4.4 (gradient). Next: 4.4.1 gradient des
   - Same at (−3, −4): ∇f = (−6, −8); a step along it gives (−3.6, −4.8), f = 36: up again, away from the origin. The rule does not depend on the sign of the coordinates.
   - At (0, 0): ∇f = (0, 0), the slope is flat, no more movement. That is the minimum training looks for.
   - In plain words: the gradient always points uphill; to go down, move the opposite way.
+
+### 4.5.1 Reading the sign of the slope (the hill example)
+- The slope answers one question: "if I increase w, what does the loss do?"
+- Measured: L(0.4) = 1.00 and L(0.6) = 0.90, with w = 0.5 and h = 0.1.
+
+```
+loss
+1.00 |  ●                 (w = 0.4)
+     |      \
+0.95 |        \           (w = 0.5, where we are; assumed on a straight line)
+     |          \
+0.90 |             ●      (w = 0.6)
+     +---------------------  w
+       0.4     0.5     0.6
+```
+
+- slope = (0.90 − 1.00) / (2 × 0.1) = −0.5.
+  - Minus sign: the loss goes down when w goes up, so increase w.
+  - 0.5: how fast. If w goes up by 0.1, the loss drops by about 0.05.
+- Update with η = 0.1: w = 0.5 − 0.1 × (−0.5) = 0.55. Subtracting η × slope always moves against the slope.
+- Picture: walking on a hill in fog. If the ground goes down ahead, step forward; if it goes up, step back.
 
 ## Formulas
 - Gradient: ∇f = (∂f/∂x0, ∂f/∂x1)

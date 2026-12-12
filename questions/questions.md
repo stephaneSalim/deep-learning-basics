@@ -10,7 +10,7 @@
 | 2026-10-22 | 3 | In own words: what each letter of A = XW + B means | open |
 | 2026-10-27 | 3 | Predict the shape of print(y) for the 3-layer network (answer: (2,)); output not reported | open |
 | 2026-10-27 | 3 | In own words: why softmax is needed for training and not for prediction | open |
-| 2026-10-28 | 3 | In own words: why train and test accuracy differ and why it matters | open |
+| 2026-10-28 | 3 | In own words: why train and test accuracy differ and why it matters | resolved (2026-12-13, own words: learned versus memorised) |
 | 2026-10-28 | 3 | Chapter 03 self-test (5 questions) not done yet | open |
 | 2026-10-28 | 3 | Typo `load_minst` | resolved |
 | 2026-10-28 | 3 | Pickle file opened in text mode (must be binary) | resolved |
@@ -30,3 +30,5 @@
 | 2026-11-29 | 4 | If backprop and numerical gradient disagree, which to suspect first? | open |
 | 2026-11-29 | 4 | Read the gradient at another point as a step direction: computing ∇f at (−3, −4) is not the same as stepping from (3, 4) | open |
 | 2026-11-29 | 4 | In own words: role of η (too large diverges, too small stalls) and why ∂L/∂W has the same shape as W | open |
+| 2026-12-12 | 4 | EXERCISE to do at the next session (planned 2026-12-13): class `TwoLayerNet`, `__init__` only (4.5.1), in the chapter 4 notebook. Takes input_size, hidden_size, output_size; stores W1, b1, W2, b2 in `self.params`; small random W (scale 0.01), zero b. Test with (784, 50, 10) and print the four shapes | open |
+| 2026-12-13 | 4 | Compute a slope from L(w+h) and L(w−h), and read its sign (which way w moves) | open |
