@@ -253,3 +253,28 @@ One entry per session. Keep each entry short.
   - predict: plan not started.
 - Question for next session:
   - Fix the three bugs, run __init__ and print the four shapes. Then write the predict plan in French, one line per step, with the shape of each step for x (100, 784).
+### 2026-12-18 to 2026-12-19, chapter 4 revision 2 + chapter 5, session 1 (revision 1: theory 5.1 to 5.7; revision 2: code)
+
+- Understood:
+  - Ch. 4 revision 2: wrote TwoLayerNet (__init__, predict, loss, accuracy, numerical_gradient) in the chapter 5 notebook. Shapes checked: W1 (784, 50), b1 (50,), W2 (50, 10), b2 (10,); predict on x (100, 784) gives (100, 10). Untrained net: y about 0.1 per class (equal scores, softmax gives 1/10), loss 2.30 = −log(0.1), accuracy about 0.1 (0.06 on 100 images).
+  - Derivative of a product found by the learner with numbers: y = x × w → ∂y/∂w = x, ∂y/∂x = w.
+  - Chain rule (5.2), found with a table: L = 4 × (x × w), x = 3, w = 2 → forward y = 6, L = 24; backward ∂L/∂y = 4, ∂L/∂w = 4 × 3 = 12, ∂L/∂x = 4 × 2 = 8 (x side done alone).
+  - Computational graph (5.1): apple example 100 × 2 × 1.1 = 220. Backward = start from 1 at the end, multiply by each node's local slope.
+  - Add node passes dout unchanged (1, 1); mul node swaps inputs.
+  - Code written and tested: MulLayer (2.2, 110, 200), AddLayer (8; (10, 10)), Relu (mask; [2,0,3,0] / [5,0,5,0]), Sigmoid (keeps y; [0.5, 0.6225] / [0.25, 0.235]), Affine (shapes (4,3) (4,2) (2,3) (3,), db = [4,4,4]), SoftmaxWithLoss (1.0986 = −log(1/3); dx = [0.333, −0.667, 0.333]).
+  - Theory (explained by Claude, checked with questions): sigmoid slope y(1−y), max 0.25, saturation; Affine dX = dY·Wᵀ, dW = Xᵀ·dY, dB = sum over axis 0 (found from shapes); SoftmaxWithLoss backward (y − t)/N, y = t gives 0 (no more learning).
+  - 5.7: TwoLayerNetBP assembled (OrderedDict, layers reversed for backward). Gradient check on (4, 3, 2): mean differences W1 1.9e-10, b1 4.0e-10, W2 3.6e-10, b2 6.0e-8.
+  - Answer to the open question: if backprop and numerical gradient disagree, suspect backprop first (hand-written per layer; numerical is one general formula, already checked).
+  - 5.7.4: training with backprop, 1000 iterations, lr 0.1, batch 100: accuracy train/test 0.100/0.091 → 0.904/0.905 after 1 epoch. Train ≈ test: generalization, no overfitting.
+  - Full detailed notes in chapters/chapter-05/notes.md.
+- Blocked on:
+  - Recurring (3rd and 4th time): code after `return` or inside a loop by indentation (test lines inside `loss`; `grads` block inside the `for` in `gradient`).
+  - Name inconsistencies causing errors: `doubt`/`dout`, `lastlayer`/`lastLayer`, `affine1`/`Affine1`, `lerning_rate`/`learningrate`, `train_lost_list`/`train_loss_list`.
+  - `__file__` does not exist in a notebook; fixed with the chapter 3 path (os.pardir × 3). common/gradient.py copied from Ref/common/.
+  - `def loss` in a separate cell (outside the class) → AttributeError; class cell must be re-run after a change.
+  - Sigmoid formula, Affine gradients and SoftmaxWithLoss backward were explained by Claude, not found; ReLU slope first answered "3" instead of 1.
+  - Many steps needed "step by step" explanations; test lines for grad_num / grad_bp given by Claude.
+  - Not done: small-net shape test of TwoLayerNet.numerical_gradient (superseded by the gradient check); 10,000-iteration run and loss curve; chapter 5 self-test.
+- Unverified: Korean terms 계산 그래프 (computational graph), 연쇄법칙 (chain rule), 오차역전파법 (backpropagation); section numbers 5.7.3/5.7.4; whether the book uses ReLU or sigmoid in TwoLayerNet; the book's reference gradient-check values.
+- Question for next session:
+  - Without notes: why does Sigmoid keep its output y, Relu a mask, and Affine its input x? Then run 5.7.4 with 10,000 iterations and plot train_loss_list (starts near 2.30).
