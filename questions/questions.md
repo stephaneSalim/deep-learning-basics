@@ -30,5 +30,9 @@
 | 2026-11-29 | 4 | If backprop and numerical gradient disagree, which to suspect first? | open |
 | 2026-11-29 | 4 | Read the gradient at another point as a step direction: computing ∇f at (−3, −4) is not the same as stepping from (3, 4) | open |
 | 2026-11-29 | 4 | In own words: role of η (too large diverges, too small stalls) and why ∂L/∂W has the same shape as W | open |
-| 2026-12-12 | 4 | EXERCISE to do at the next session (planned 2026-12-13): class `TwoLayerNet`, `__init__` only (4.5.1), in the chapter 4 notebook. Takes input_size, hidden_size, output_size; stores W1, b1, W2, b2 in `self.params`; small random W (scale 0.01), zero b. Test with (784, 50, 10) and print the four shapes | open |
+| 2026-12-12 | 4 | EXERCISE to do at the next session (planned 2026-12-13): class `TwoLayerNet`, `__init__` only (4.5.1), in the chapter 4 notebook. Takes input_size, hidden_size, output_size; stores W1, b1, W2, b2 in `self.params`; small random W (scale 0.01), zero b. Test with (784, 50, 10) and print the four shapes | open (2026-12-18: plan validated, code written but not run, 3 bugs: `__file__`, `comment`, `* /`) |
 | 2026-12-13 | 4 | Compute a slope from L(w+h) and L(w−h), and read its sign (which way w moves) | open |
+| 2026-12-18 | 4 | input_size of a colour image must count the channels: 32 × 32 × 3 = 3072, not 1024 | open |
+| 2026-12-18 | 4 | hidden_size is chosen (hyperparameter), not computed from the data; output_size = number of classes (5, not 4) | open |
+| 2026-12-18 | 4 | Notebook imports: `__file__` does not exist in Jupyter; go up three levels (os.pardir × 3, as in chapter 3); typo `comment.gradient` | open |
+| 2026-12-18 | 4 | `weight_init_std * / np.random.randn(...)`: two operators in a row, SyntaxError | open |

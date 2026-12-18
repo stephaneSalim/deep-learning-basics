@@ -74,6 +74,20 @@ loss
 - Update with η = 0.1: w = 0.5 − 0.1 × (−0.5) = 0.55. Subtracting η × slope always moves against the slope.
 - Picture: walking on a hill in fog. If the ground goes down ahead, step forward; if it goes up, step back.
 
+### 4.5.1 The three sizes of TwoLayerNet (hyperparameters)
+- `input_size`: number of values in one input example. Imposed by the data. MNIST: 28 × 28 = 784. Colour image 32 × 32 with 3 channels: 32 × 32 × 3 = 3072 (do not forget the channels).
+- `hidden_size`: number of neurons in the hidden layer. Chosen by you: a hyperparameter, like η. The book uses 50 for MNIST.
+- `output_size`: number of output neurons, one per class. Imposed by the problem. MNIST: 10. Five categories: 5 (not 4: indices 0 to 4 make five classes).
+- Picture: image (input_size) → hidden layer (hidden_size) → output (output_size).
+- Why hidden_size = 1 is a bad choice: the whole image would have to pass through a single number; almost all the information is lost.
+- Choosing hidden_size in practice:
+  1. Start from a common value (64, 128, 256; powers of 2 by habit).
+  2. Train with a few values (e.g. 50, 100, 200).
+  3. Compare the scores on **validation data**, not on test data, and keep the best.
+  - Too small: not enough capacity. Too large: slow, and risk of memorising instead of generalising.
+  - Why not the test data: choosing on test makes test "seen", so its score is too optimistic. The book covers this later (chapter 6, to check).
+- Example (3072 inputs, 5 classes, hidden_size = 128): W1 (3072, 128), b1 (128,), W2 (128, 5), b2 (5,). W: small random values × 0.01; b: zeros.
+
 ## Formulas
 - Gradient: ∇f = (∂f/∂x0, ∂f/∂x1)
 - SSE: E = ½ × Σₖ (yₖ − tₖ)²

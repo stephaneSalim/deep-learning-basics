@@ -236,3 +236,20 @@ One entry per session. Keep each entry short.
   - The TwoLayerNet code is not written.
 - Question for next session:
   - Exercise: write TwoLayerNet.__init__ (4.5.1) and print the four shapes for (784, 50, 10).
+
+### 2026-12-13 to 2026-12-18, chapter 4, session 6 (revision 2: code, 4.5.1 TwoLayerNet.__init__)
+
+- Understood:
+  - The three sizes: input_size is imposed by the data (MNIST 784; colour 32 × 32 × 3 = 3072), output_size is imposed by the problem (one neuron per class), hidden_size is chosen (a hyperparameter). Recorded in notes.md, 4.5.1.
+  - Choosing hidden_size: start from a common value (64, 128, 256), try a few, compare on validation data (not test). hidden_size = 1 squeezes the whole image into one number.
+  - Plan for __init__, written in own words and correct: W1 = random (input_size, hidden_size) × 0.01; b1 = zeros (hidden_size,); W2 = random (hidden_size, output_size) × 0.01; b2 = zeros (output_size,).
+  - Why W is random and b is zero (explained by Claude): identical weights would make all neurons compute the same thing forever.
+  - __init__ code written in the notebook: self.params dict, four keys, np.random.randn and np.zeros.
+- Blocked on:
+  - Self-test (3072 inputs, 5 classes): first answer 1024 / 3 / 4 (forgot channels, took channels for hidden_size, counted indices 0 to 4 as 4). Second answer: 3072 and 5 correct, hidden_size = 1 (still seen as computed, not chosen).
+  - The b plan first said "random"; corrected to zeros after a hint.
+  - The __init__ code was not run. Known bugs to fix before running: `__file__` does not exist in Jupyter and '..' goes up one level only (use the chapter 3 version, three levels up); typo `comment.gradient` (common); `* /` is a SyntaxError.
+  - No shape test written; shape prediction for (784, 50, 10) not given.
+  - predict: plan not started.
+- Question for next session:
+  - Fix the three bugs, run __init__ and print the four shapes. Then write the predict plan in French, one line per step, with the shape of each step for x (100, 784).
