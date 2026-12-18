@@ -253,6 +253,7 @@ One entry per session. Keep each entry short.
   - predict: plan not started.
 - Question for next session:
   - Fix the three bugs, run __init__ and print the four shapes. Then write the predict plan in French, one line per step, with the shape of each step for x (100, 784).
+
 ### 2026-12-18 to 2026-12-19, chapter 4 revision 2 + chapter 5, session 1 (revision 1: theory 5.1 to 5.7; revision 2: code)
 
 - Understood:
